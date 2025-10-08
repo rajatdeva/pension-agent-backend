@@ -1,0 +1,152 @@
+{
+  "schema_version": "PlanSpec v1",
+  "plan_id": "calpers_state_misc_industrial_pepra_2_at_62",
+  "plan_name": "CalPERS State Miscellaneous & Industrial - 2% at 62",
+  "sponsor": "California Public Employees' Retirement System (CalPERS)",
+  "jurisdiction_type": "state",
+  "version_date": "2025-10-07",
+  "effective_date_range": {
+    "start": "2013-01-01",
+    "end": null
+  },
+  "membership_classes": [
+    { "class_id": "state_misc", "name": "State Miscellaneous" },
+    { "class_id": "state_industrial", "name": "State Industrial" }
+  ],
+  "tiers": [
+    {
+      "tier_id": "PEPRA_2013_PLUS",
+      "eligible_entry_dates": { "start": "2013-01-01", "end": null },
+      "class_ids": ["state_misc", "state_industrial"],
+      "vesting_years": 5,
+      "normal_retirement_age": 62,
+      "min_retirement_age": 52,
+      "final_comp_method": {
+        "window_months": 36,
+        "reciprocity_allowed": true,
+        "notes": "Final compensation is highest average annual compensation earnable during a 36‑month consecutive period for PEPRA members. Under reciprocity, highest final comp from either reciprocal system may be used subject to rules.",
+        "citation_ids": ["CIT_FC_PEPRA_36", "CIT_RECIPROCITY_CORE"]
+      },
+      "accrual": {
+        "type": "benefit_factor_by_age",
+        "age_granularity": "quarter_year",
+        "table_ref": "BF_2_AT_62_AGE_TABLE",
+        "max_age_factor": 0.025,
+        "notes": "Age factor comes from official 2% at 62 chart, quarter‑year increments from 52 to 67. For age over 67, factor is 2.5%.",
+        "citation_ids": ["CIT_BF_2_62"]
+      },
+      "service_credit_rules": {
+        "eligible_service": [
+          "member service",
+          "reciprocal service for eligibility only",
+          "converted sick leave if retire within 120 days",
+          "purchased service credit types per PUB 12"
+        ],
+        "sick_leave_conversion": {
+          "eligible_if_retire_within_days": 120,
+          "hours_per_year": 2000,
+          "counts_for": ["benefit_calculation", "not_for_vesting_or_eligibility"],
+          "citation_ids": ["CIT_SICKLEAVE_120"]
+        },
+        "purchase_types": [
+          "redeposit of withdrawn contributions",
+          "service prior to membership",
+          "military",
+          "additional categories per PUB 12"
+        ],
+        "purchase_notes": "Purchased service generally increases service credit for calculation but not age factor.",
+        "citation_ids": ["CIT_SERVICE_PURCHASE"]
+      },
+      "early_reduction": {
+        "mechanism": "embedded_in_age_factor_table",
+        "citation_ids": ["CIT_BF_2_62"]
+      },
+      "max_service_years": null,
+      "cola_rule": {
+        "type": "capped_cola",
+        "cap_percent_per_year": 0.02,
+        "compound": true,
+        "payable_month": "May",
+        "purchasing_power_floor": {
+          "applies": true,
+          "floor_percent_of_original": 0.75,
+          "notes": "PPPA is evaluated annually after COLA. For most public agencies under CalPERS, PPPA floor may be 80%. State and Schools are 75%.",
+          "citation_ids": ["CIT_COLA_OVERVIEW", "CIT_PPPA_THRESHOLDS"]
+        },
+        "projection_policy": {
+          "method": "banded_cpi_outcomes",
+          "assumptions": {
+            "cpi_min": 0.00,
+            "cpi_max": 0.05
+          },
+          "notes": "For client outputs, show banded real income paths rather than point estimates when CPI exceeds the cap.",
+          "citation_ids": ["CIT_COLA_OVERVIEW"]
+        }
+      },
+      "options": [
+        {
+          "code": "UNMOD",
+          "description": "Unmodified Allowance - highest monthly benefit, ends at member's death, includes applicable survivor continuance if any",
+          "reduction_fn_ref": "OPT_UNMOD_REDUCTION_NONE",
+          "citation_ids": ["CIT_OPTIONS_CORE"]
+        },
+        {
+          "code": "OPT_2",
+          "description": "100% Joint-and-Survivor - benefit reduced; upon member's death, named beneficiary receives 100% for life",
+          "reduction_fn_ref": "OPT_JOINT_SURVIVOR_REDUCTION",
+          "citation_ids": ["CIT_OPTIONS_CORE"]
+        },
+        {
+          "code": "OPT_2W",
+          "description": "100% Joint-and-Survivor with pop-up - similar to Option 2, with different pop-up mechanics per CalPERS rules",
+          "reduction_fn_ref": "OPT_JOINT_SURVIVOR_REDUCTION",
+          "citation_ids": ["CIT_OPTIONS_CORE"]
+        },
+        {
+          "code": "OPT_3",
+          "description": "50% Joint-and-Survivor",
+          "reduction_fn_ref": "OPT_JOINT_SURVIVOR_REDUCTION",
+          "citation_ids": ["CIT_OPTIONS_CORE"]
+        },
+        {
+          "code": "OPT_3W",
+          "description": "50% Joint-and-Survivor with pop-up",
+          "reduction_fn_ref": "OPT_JOINT_SURVIVOR_REDUCTION",
+          "citation_ids": ["CIT_OPTIONS_CORE"]
+        },
+        {
+          "code": "OPT_4",
+          "description": "Flexible beneficiary arrangement per plan rules",
+          "reduction_fn_ref": "OPT_4_CASE_SPECIFIC",
+          "citation_ids": ["CIT_OPTIONS_CORE"]
+        }
+      ],
+      "reciprocity": {
+        "allowed": true,
+        "rules_summary": "If you retire on the same date under CalPERS and a reciprocal system, the highest final compensation from either system may be used to calculate the benefit in the other. Separate checks are paid by each system.",
+        "citation_ids": ["CIT_RECIPROCITY_CORE"]
+      },
+      "disability_rules": {
+        "in_scope": false,
+        "notes": "Out of scope for v1 per product decision."
+      }
+    }
+  ],
+  "calculators": {
+    "annuity_ref": "MATH_CALPERS_2_AT_62_V1",
+    "option_reduction_ref": "MATH_CALPERS_OPTIONS_V1",
+    "cola_projection_ref": "MATH_CALPERS_COLA_BANDS_V1"
+  },
+  "evidence_policy": {
+    "required": [
+      "benefit_factor_source",
+      "retirement_option_source",
+      "final_comp_definition",
+      "reciprocity_rule",
+      "cola_cap_and_pppa",
+      "sick_leave_conversion",
+      "service_purchase_rules"
+    ],
+    "unknown_behavior": "block_export_and_raise_evidence_conflict"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "case_id": "CASE-0001",
+  "plan_id": "calpers_state_misc_industrial_pepra_2_at_62",
+  "plan_version_date": "2025-10-07",
+  "member": { "date_of_birth": "1963-01-01" },
+  "employment": {
+    "class_id": "state_misc",
+    "hire_date": "2014-06-15",
+    "separation_date": "2025-03-31",
+    "retirement_date": "2025-04-01",
+    "reciprocity": { "has_reciprocity": false, "other_system_name": null, "same_day_retirement": false }
+  },
+  "service_credit": { "earned_years": 25.75, "purchased_years": 0.50, "sick_leave_hours": 500, "sick_leave_conversion_enabled": true },
+  "compensation": { "final_average_compensation": { "value": 96000, "currency": "USD", "window_months_override": null } },
+  "forms_requested": ["UNMOD"],
+  "cola_projection": { "enable_banded_outcomes": true, "cpi_band": { "min": 0.00, "max": 0.05 }, "apply_cap": true },
+  "audit": { "require_all_citations": true }
+}

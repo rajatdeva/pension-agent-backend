@@ -1,0 +1,25 @@
+{
+  "case_id": "SAMPLE_001",
+  "plan_id": "calpers_state_misc_industrial_pepra_2_at_62",
+  "plan_version_date": "2024-01-01",
+  "member": {
+    "date_of_birth": "1962-05-15"
+  },
+  "employment": {
+    "retirement_date": "2025-01-01",
+    "separation_date": "2024-12-31"
+  },
+  "service_credit": {
+    "earned_years": "25.5",
+    "purchased_years": "2.0",
+    "sick_leave_hours": "1000"
+  },
+  "compensation": {
+    "final_average_compensation": {
+      "value": "85000.00"
+    }
+  },
+  "forms_requested": ["UNMOD"],
+  "cola_projection": {},
+  "audit": {}
+}
