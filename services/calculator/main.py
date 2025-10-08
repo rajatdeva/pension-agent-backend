@@ -15,7 +15,11 @@ app = FastAPI(title="Pension Calculator - CalPERS 2@62 v1")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Allow all origins for development - restrict in production
+    allow_origins=[
+        "https://pension-logic-forge.lovable.app",
+        "https://*.lovable.app",
+        "https://*.lovable.dev"
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
