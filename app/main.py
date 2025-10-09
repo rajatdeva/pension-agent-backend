@@ -41,8 +41,14 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Mount static files
-app.mount("/static", StaticFiles(directory="static"), name="static")
+# Mount static files (only if directory exists)
+try:
+    static_dir = Path("static")
+    if static_dir.exists() and static_dir.is_dir():
+        app.mount("/static", StaticFiles(directory="static"), name="static")
+except Exception:
+    # If static directory doesn't exist, skip mounting
+    pass
 
 @app.get("/")
 async def root():
