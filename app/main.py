@@ -72,6 +72,20 @@ async def health_check():
     """Health check endpoint"""
     return {"status": "healthy", "service": "document-processing-api"}
 
+@app.get("/debug/env")
+def debug_env():
+    """Debug endpoint to show environment variables for troubleshooting frontend connection"""
+    return {
+        "message": "If you can see this, your frontend is successfully connecting to localhost:8000!",
+        "backend_url": "http://localhost:8000",
+        "endpoints": {
+            "health": "http://localhost:8000/health",
+            "plan_spec": "http://localhost:8000/plans/calpers/2-at-62/spec",
+            "docs": "http://localhost:8000/docs"
+        },
+        "frontend_should_use": "VITE_API_BASE=http://localhost:8000"
+    }
+
 @app.get("/debug/paths")
 def debug_paths():
     """Debug endpoint to show path information"""
