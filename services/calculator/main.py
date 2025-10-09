@@ -11,7 +11,13 @@ from decimal import Decimal
 from datetime import date
 from pension.calpers import age_factor_2_at_62, annual_unmodified
 
-app = FastAPI(title="Pension Calculator - CalPERS 2@62 v1")
+app = FastAPI(
+    title="Pension Calculator - CalPERS 2@62 v1",
+    version="0.1.0",
+    docs_url="/docs",
+    redoc_url="/redoc",
+openapi_url="/openapi.json"   # <- force exposure
+)
 
 app.add_middleware(
     CORSMiddleware,
